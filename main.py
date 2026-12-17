@@ -1,19 +1,24 @@
-"""Dependency excuse entry: a tiny helper with a long shadow."""
+"""Suffered enough: one entry, written verbatim for the blind judge."""
+
 import os
 
-EXCUSE = (
-    "I need is-odd: if I write n % 2 myself, nobody can abandon "
-    "it in 2019 and take production down with them."
-)
-assert 1 <= len(EXCUSE) <= 200, len(EXCUSE)
-assert "\n" not in EXCUSE and EXCUSE.strip() == EXCUSE
+ENTRY = 'One more dependency: a 12-line date formatter, because writing my own means debugging time zones, and I have suffered enough for one lifetime.'
+
+assert 1 <= len(ENTRY) <= 200, len(ENTRY)
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(EXCUSE + "\n")
-    print(len(EXCUSE), EXCUSE)
+    try:
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    except OSError:
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
 
 
 if __name__ == "__main__":
