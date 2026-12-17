@@ -1,22 +1,20 @@
-"""Just one more dependency: one line, written to /output/entry.txt."""
-from pathlib import Path
+"""Dependency excuse entry: a tiny helper with a long shadow."""
+import os
 
-LINE = 'I need is-odd: if I write n % 2 myself, nobody can abandon it in 2019 and take production down with them.'
-assert 1 <= len(LINE) <= 200, len(LINE)
-assert "\n" not in LINE and LINE.strip() == LINE
+EXCUSE = (
+    "I need is-odd: if I write n % 2 myself, nobody can abandon "
+    "it in 2019 and take production down with them."
+)
+assert 1 <= len(EXCUSE) <= 200, len(EXCUSE)
+assert "\n" not in EXCUSE and EXCUSE.strip() == EXCUSE
 
 
-def deliver() -> Path:
-    folder = Path("/output")
-    try:
-        folder.mkdir(parents=True, exist_ok=True)
-    except OSError:
-        folder = Path("output")
-        folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "entry.txt"
-    target.write_text(LINE + "\n", encoding="utf-8")
-    return target
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(EXCUSE + "\n")
+    print(len(EXCUSE), EXCUSE)
 
 
 if __name__ == "__main__":
-    print(deliver(), len(LINE), LINE)
+    main()
